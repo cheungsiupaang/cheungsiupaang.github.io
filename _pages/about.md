@@ -51,3 +51,8 @@ Fun Fact: Zhang Zhaopeng is my name in Mandarin, and Cheung Siupaang is my name 
 ### Open-source Project
 
 - PX4-based flight controller for Aerial Manipulators: [PX4](https://github.com/cheungsiupaang/PX4-Autopilot)
+
+### Reviewer
+
+- Journal: IEEE Robotics and Automation Letters, Nonlinear Dynamics, ACTA AUTOMATICA SINICA
+- Conference: ICRA

@@ -11,8 +11,8 @@ body, html {
   align-items: flex-start;
   justify-content: flex-start;
   width: 100%;
-  padding: 12px 16px;
-  margin: 0.8rem 0;
+  padding: 12px 16px 8px;
+  margin: 0.5rem 0;
   border-radius: 10px;
   background-color: #fafafa;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -25,11 +25,12 @@ body, html {
 
 /* === Media (GIF / PNG) === */
 .media-container {
-  flex: 0 0 38%;
+  /* 31.5% media + 3% gap: 90% of the previous 35% media width. */
+  flex: 0 0 34.5%;
   box-sizing: border-box;
   padding-right: 3%;
   text-align: center;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0;
 }
 
 .media-container > a {
@@ -48,7 +49,7 @@ body, html {
 
 /* === Info Section === */
 .info-container {
-  flex: 1 1 62%;
+  flex: 1 1 65.5%;
   min-width: 0;
   text-align: left;
 }
@@ -57,6 +58,17 @@ body, html {
 .paper-container .info-container > p {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
+}
+
+.paper-container .url {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  padding-top: 8px;
+}
+
+.paper-container .url > span {
+  margin-right: 0;
 }
 
 .paper-title {
@@ -95,7 +107,12 @@ a:hover {
   .media-container {
       flex: 1 1 100%;
       padding-right: 0;
-      margin-bottom: 1rem;
+      margin-bottom: 0.5rem;
+  }
+
+  .paper-image {
+      width: 90%;
+      margin: 0 auto;
   }
 
   .info-container {

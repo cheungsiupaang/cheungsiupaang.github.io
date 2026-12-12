@@ -1,35 +1,38 @@
-\documentclass[10pt, letterpaper]{article}
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt, a4paper]{article}
 
-\usepackage[ignoreheadfoot, top=1cm, bottom=1cm, left=0.5cm, right=0.5cm, footskip=1cm]{geometry}
+\usepackage[ignoreheadfoot, top=0.6cm, bottom=0.5cm, left=0.8cm, right=0.8cm, footskip=1cm]{geometry}
+\usepackage{iftex}
+\usepackage{lmodern}
+\usepackage{fontspec}
 \usepackage{titlesec}
 \usepackage{tabularx}
 \usepackage{array}
+\usepackage{graphicx}
 \usepackage[dvipsnames]{xcolor}
 \definecolor{primaryColor}{RGB}{0, 79, 144}
 \usepackage{enumitem}
 \usepackage{fontawesome5}
-\usepackage{amsmath}
+\usepackage{amsmath,amsfonts}
 \usepackage[
-  pdftitle={Zhang Zhaopeng's CV},
+  pdftitle={Zhang Zhaopeng CV},
   pdfauthor={Zhang Zhaopeng},
-  pdfcreator={LaTeX with RenderCV},
+  pdfcreator={LaTeX},
   colorlinks=true,
   urlcolor=primaryColor
-]{hyperref} % for links, metadata and bookmarks
-\usepackage[pscoord]{eso-pic} % for floating text on the page
-\usepackage{calc} % for calculating lengths
+]{hyperref}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
 \usepackage{bookmark}
 \usepackage{lastpage}
 \usepackage{changepage}
 \usepackage{paracol}
 \usepackage{ifthen}
-\usepackage{needspace} 
-\usepackage{iftex}
-
+\usepackage{needspace}
 \ifPDFTeX
   \input{glyphtounicode}
   \pdfgentounicode=1
-  \usepackage[utf8]{inputenc}
   \usepackage{lmodern}
 \fi
 
@@ -39,25 +42,21 @@
 \setlength{\parindent}{0pt}
 \setlength{\topskip}{0pt}
 \setlength{\columnsep}{0cm}
-\makeatletter
-\let\ps@customFooterStyle\ps@plain
-% \patchcmd{\ps@customFooterStyle}{\thepage}{
-    % \color{gray}\textit{\small Zhang Zhaopeng - Page \thepage{} of \pageref*{LastPage}}
-% }{}{} % replace number by desired string
-\makeatother
-\pagestyle{customFooterStyle}
+\linespread{1.08}
 
-\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+% 正文字号小幅放大, 并保留原有行距倍率。
+\let\cvOriginalNormalSize\normalsize
+\renewcommand{\normalsize}{%
+  \cvOriginalNormalSize
+  \fontsize{11.5pt}{14.3pt}\selectfont
+}
+\normalsize
 
-\titlespacing{\section}{% left space:
-  -1pt}
-  {% top space:
-    0.3 cm}
-  {% bottom space:
-    0.2 cm
-  }
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\fontsize{15pt}{18.9pt}\selectfont}{}{0pt}{}[\vspace{1pt}{\color{gray!40}\titlerule}]
 
-\renewcommand\labelitemi{$\circ$} % custom bullet points
+\titlespacing{\section}{-1pt}{0.3 cm}{0.15 cm}
+
+\renewcommand\labelitemi{$\circ$}
 \newenvironment{highlights}{
   \begin{itemize}[
     topsep=0.10 cm,
@@ -67,209 +66,254 @@
     leftmargin=0.4 cm + 10pt
   ]
 }{
-    \end{itemize}
-} % new environment for highlights
-
-\newenvironment{highlightsforbulletentries}{
-    \begin{itemize}[
-        topsep=0.10 cm,
-        parsep=0.10 cm,
-        partopsep=0pt,
-        itemsep=0pt,
-        leftmargin=10pt
-    ]
-}{
-    \end{itemize}
-} % new environment for highlights for bullet entries
-
+  \end{itemize}
+}
 
 \newenvironment{onecolentry}{
-    \begin{adjustwidth}{
-        0.2 cm
-    }{
-        0.2 cm
-    }
+  \begin{adjustwidth}{0.2 cm}{0.2 cm}
 }{
-    \end{adjustwidth}
-} % new environment for one column entries
+  \end{adjustwidth}
+}
 
 \newenvironment{twocolentry}[2][]{
-    \onecolentry
-    \def\secondColumn{#2}
-    \setcolumnwidth{\fill, 4.0 cm}
-    \begin{paracol}{2}
+  \onecolentry
+  \def\secondColumn{#2}
+  \setcolumnwidth{\fill, 3.9 cm}
+  \needspace{4\baselineskip}
+  \begin{paracol}{2}
 }{
-    \switchcolumn \raggedleft \secondColumn
-    \end{paracol}
-    \endonecolentry
-} % new environment for two column entries
+  \switchcolumn\raggedleft\secondColumn
+  \end{paracol}
+  \endonecolentry
+}
 
 \newenvironment{header}{
-    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+  \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
 }{
-    \par\kern\topsep
-} % new environment for the header
+  \par\kern\topsep
+}
 
-\newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
-  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
-    \put(
-        \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},
-        \LenToUnit{\paperheight-1.0 cm}
-    ){\vtop{{\null}\makebox[0pt][c]{
-        \small\color{gray}\textit{Last updated in March 2025}\hspace{\widthof{Last updated in March 2025}}
-    }}}%
-  }%
-}%
+\newcommand{\placecvlogo}{
+  \IfFileExists{../images/nankai-logo.png}{
+    \AddToShipoutPictureFG*{
+      \put(
+        \LenToUnit{1cm},
+        \LenToUnit{\paperheight-1.8cm}
+      ){\includegraphics[height=1.3cm,keepaspectratio]{../images/nankai-logo.png}}
+    }%
+  }{
+    \IfFileExists{images/nankai-logo.png}{
+      \AddToShipoutPictureFG*{
+        \put(
+          \LenToUnit{1cm},
+          \LenToUnit{\paperheight-1.8cm}
+        ){\includegraphics[height=1.3cm,keepaspectratio]{images/nankai-logo.png}}
+      }%
+    }{}
+  }
+}
 
-% save the original href command in a new command:
+\newcommand{\placecvphoto}{
+  \IfFileExists{../images/zzp-2026-cv-white.jpg}{
+    \AddToShipoutPictureFG*{
+      \put(
+        \LenToUnit{\paperwidth-3.4cm},
+        \LenToUnit{\paperheight-4.1cm}
+      ){\includegraphics[width=3.0cm,height=3.6cm,keepaspectratio]{../images/zzp-2026-cv-white.jpg}}
+    }%
+  }{
+    \IfFileExists{images/zzp-2026-cv-white.jpg}{
+      \AddToShipoutPictureFG*{
+        \put(
+          \LenToUnit{\paperwidth-3.4cm},
+          \LenToUnit{\paperheight-4.1cm}
+        ){\includegraphics[width=3.0cm,height=3.6cm,keepaspectratio]{images/zzp-2026-cv-white.jpg}}
+      }%
+    }{}
+  }
+}
+
 \let\hrefWithoutArrow\href
-
-% new command for external links:
 \renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
-
 
 \begin{document}
 \newcommand{\AND}{\unskip\cleaders\copy\ANDbox\hskip\wd\ANDbox\ignorespaces}
 \newsavebox\ANDbox\sbox\ANDbox{}
+\newsavebox{\cvnamebox}
+\newsavebox{\cvwebsitebox}
+\newlength{\cvnamecenter}
 
-\placelastupdatedtext%
+% \placelastupdatedtext%
+\placecvlogo
+\placecvphoto
+\vspace*{-0.1cm}
+\noindent
+\begin{minipage}[t][3.45cm][t]{\dimexpr\textwidth-2.8cm\relax}
 \begin{header}
-  \textbf{\fontsize{24 pt}{24 pt}\selectfont Zhang Zhaopeng}
-  \vspace{0.3 cm}
-
-  \normalsize
-  \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Tianjin City, China}%
-  \kern0.25cm
-  \AND%
-  \kern0.25cm
-  \mbox{\hrefWithoutArrow{mailto:zhangzp.nku@gmail.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}zhangzp.nku@gmail.com}}%
-  \kern0.25cm
-  \AND%
-  \kern0.25 cm
-  \mbox{\hrefWithoutArrow{tel:+86-13630482195}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}1363 048 2195}}%
-  \kern0.25cm
-  \AND%
-  \kern0.25cm
-  \mbox{\hrefWithoutArrow{https://cheungsiupaang.github.io/}{\color{black}{\footnotesize\faLink}\hspace*{0.13cm}cheungsiupaang.github.io}}%
-  \kern0.25cm
-  \AND%
-  \kern0.25cm
-  \mbox{\hrefWithoutArrow{https://github.com/cheungsiupaang}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}cheungsiupaang}}%
+  \sbox{\cvnamebox}{\raisebox{-0.1cm}[\height][\depth]{\textbf{\fontsize{28.5pt}{28.5pt}\selectfont Zhaopeng Zhang}}}%
+  \sbox{\cvwebsitebox}{\fontsize{13pt}{20pt}\selectfont
+    \hrefWithoutArrow{https://cheungsiupaang.github.io/}{\color{black}{\small\faLink}\hspace*{0.18cm}cheungsiupaang.github.io}}%
+  \setlength{\cvnamecenter}{0.56\linewidth}%
+  % 姓名与个人主页共用同一水平中心。
+  \makebox[\linewidth][l]{%
+    \hspace*{\cvnamecenter}%
+    \makebox[0pt][c]{\usebox{\cvnamebox}}%
+  }\par
+  \nointerlineskip\vspace{0.50cm}
+  \makebox[\linewidth][l]{%
+    \hspace*{\cvnamecenter}%
+    \makebox[0pt][c]{\usebox{\cvwebsitebox}}%
+  }\par
+  \nointerlineskip\vspace{0.40cm}
+  \fontsize{13pt}{20pt}\selectfont
+  \makebox[\linewidth][l]{%
+    % \hspace*{\cvnamecenter}%
+    \hspace*{\dimexpr\cvnamecenter+0.4cm\relax}%
+    \makebox[0pt][c]{%
+      \mbox{\hrefWithoutArrow{tel:+86-13630482195}{\color{black}{\small\faPhone*}\hspace*{0.18cm}1363 048 2195}}%
+      \kern0.35cm
+      \AND%
+      \kern0.35cm
+      \mbox{\hrefWithoutArrow{mailto:zhangzp@mail.nankai.edu.cn}{\color{black}{\small\faEnvelope[regular]}\hspace*{0.18cm}zhangzp@mail.nankai.edu.cn}}%
+    }%
+  }%
 \end{header}
+\end{minipage}
+\par
 
-\vspace{0.3cm - 0.3cm}
-
+% 将页眉下方的部分留白分配给上面的三行, 保持正文起始位置。
+\vspace{0.02cm}
 \section{Education}
-  \begin{twocolentry}{\textit{Sept 2017 - June 2021}}
-    \textbf{Nankai University}
-
-    \text{B.S.} \textit{in Automation}
-  \end{twocolentry}
-
-  \vspace{0.1cm}
-  
-  \begin{onecolentry}
-    \begin{highlights}
-      \item \textbf{Coursework:} C++ Programming, Introduction to Robotics, Automatic Control Theory
-    \end{highlights}
-  \end{onecolentry}
-  
-  \vspace{0.1cm}
-
-  \begin{twocolentry}{\textit{Sept 2021 - June 2023}}
-    \textbf{Nankai University}
-
-    \text{M.Phi.} \textit{in Control Science and Engineering}
-  \end{twocolentry}
-  
-  \vspace{0.1cm}
-  
-  \begin{onecolentry}
-    \begin{highlights}
-      \item \textbf{Research:} Visual servoing control for aerial manipulators
-    \end{highlights}
-  \end{onecolentry}
-
-  \vspace{0.1cm}
-
-  \begin{twocolentry}{\textit{Sept 2023 - now}}
-    \textbf{Nankai University}
-
-    \text{Ph.D. Candidate} \textit{in Control Science and Engineering}
-  \end{twocolentry}
-  
-  \vspace{0.1cm}
-  
-  \begin{onecolentry}
-    \begin{highlights}
-      \item \textbf{Research:} Motion planning for aerial manipulators
-    \end{highlights}
-  \end{onecolentry}
-
-\section{Publications}
-\begin{twocolentry}{Apr 2025}
-  \textbf{RINGO: Real-time Navigation with a Guiding Trajectory for Aerial Manipulators in Unknown Environments}
-  \vspace{0.10 cm}
-
-  \textit{arXiv, 2025}
-  \vspace{0.10 cm}
-
-  \mbox{\textbf{Zhaopeng Zhang}}, \mbox{Shizhen Wu}, \mbox{Chenfeng Guo}, \mbox{Yongchun Fang}, \mbox{Jianda Han}, \mbox{Xiao Liang*}
+\begin{twocolentry}{2021.09--2027.06}
+  \textbf{{\fontsize{12.5pt}{16.8pt}\selectfont Nankai University}}, Control Science and Engineering
 \end{twocolentry}
-\vspace{0.3 cm}
-
-\begin{twocolentry}{Mar 2025}
-  \textbf{An End-Effector-Oriented Coupled Motion Planning Method for Aerial Manipulators in Constrained Environments}
-  \vspace{0.10 cm}
-
-  \textit{IEEE Transactions on Mechatronics, 2025, \href{https://doi.org/10.1109/TMECH.2025.3550562}{DOI:~10.1109/TMECH.2025.3550562}}
-  \vspace{0.10 cm}
-
-  \mbox{\textbf{Zhaopeng Zhang}}, \mbox{Hai Yu}, \mbox{Yi Chai}, \mbox{Zhichao Yang}, \mbox{Xiao Liang*}, \mbox{Yongchun Fang}, \mbox{Jianda Han}
-\end{twocolentry}
-\vspace{0.3 cm}
-
-\begin{twocolentry}{May 2023}
-  \textbf{Visual servoing control for aerial manipulator via hierarchical motion decomposition}
-  \vspace{0.10 cm}
-
-  \textit{Control Theory and Applications, in Chinese, 41(5), 2024}
-  \vspace{0.10 cm}
-
-  \mbox{\textbf{Zhaopeng Zhang}}, \mbox{Wei He}, \mbox{Xiao Liang*}, \mbox{Jianda Han}, \mbox{Yongchun Fang}
-\end{twocolentry}
-\vspace{0.3 cm}
-
-\begin{twocolentry}{Oct 2021}
-  \textbf{An anti-swing controller for aerial transportation system with flexible suspending rope}
-  \vspace{0.10 cm}
-
-  \textit{Asian Conference on Artificial Intelligence Technology (ACAIT), 2021}
-  \vspace{0.10 cm}
-
-  \mbox{\textbf{Zhaopeng Zhang}}, \mbox{Xiao Liang*}, \mbox{Zhuang Zhang}, \mbox{Jianda Han} 
-\end{twocolentry}
-
-\vspace{0.10 cm}
-
-% \section{Projects}
-
-\section{Coding Skills}
-
 \begin{onecolentry}
-  \textbf{Languages:} C++, Python, MATLAB, ROS
+  Integrated Master's--Ph.D. Program (expected graduation: June 2027)\\
+  Research: Whole-body motion planning for aerial manipulators in constrained environments\\
+  Advisors: Prof. Jianda Han and Prof. Xiao Liang
+\end{onecolentry}
+\begin{twocolentry}{2017.09--2021.06}
+  \textbf{{\fontsize{12.5pt}{16.8pt}\selectfont Nankai University}}, B.S. in Automation
+\end{twocolentry}
+\begin{onecolentry}
+  Class rank: 2/41. Coursework: Robotics, Reinforcement Learning, Control Theory
 \end{onecolentry}
 
-\vspace{0.2 cm}
-
-\section{Languages}
-
+\section{Research and Projects}
+\begin{twocolentry}{2026.05--Present}
+  \textbf{Reinforcement Learning for Online Trajectory Correction (Ongoing)}
+\end{twocolentry}
 \begin{onecolentry}
-  \textbf{Chinese:} Native, including \textit{Mandarin} and \textit{Cantonese}
+  \begin{highlights}
+    \item \textbf{Research:} Online trajectory correction balancing tracking accuracy and collision avoidance under payload disturbances, model errors, and delays.
+    \item \textbf{Approach:} Built a closed-loop simulation environment in Isaac Sim; a PPO residual policy uses trajectory and collision-risk information to correct seven-dimensional trajectories online. Key modules have been tested; PPO training and integration are ongoing.
+  \end{highlights}
+\end{onecolentry}
 
-  \textbf{English:} Fluent
-  
-  \textbf{Japanese:} Basic
+\begin{twocolentry}{2025.08--2026.04}
+  \textbf{Autonomous Navigation and Obstacle Avoidance in Unknown Environments}
+\end{twocolentry}
+\begin{onecolentry}
+  \begin{highlights}
+    \item \textbf{Research:} Real-time navigation coordinating multirotor guiding and end-effector trajectories to reduce the conservatism of obstacle avoidance with a fixed arm configuration.
+    \item \textbf{Approach:} Integrated Mid360/FAST-LIO2 mapping and localization; used the B-spline convex-hull property to enforce end-effector workspace reachability. Validated autonomous hoop traversal and obstacle crossing in unknown environments on hardware; mean planning time was \textbf{2.24--2.77 ms} across three simulated scenarios.
+  \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{2024.10--2025.07}
+  \textbf{Motion Planning for Manipulation in Confined Spaces}
+\end{twocolentry}
+\begin{onecolentry}
+  \begin{highlights}
+    \item \textbf{Research:} Trajectory planning satisfying end-effector pose, whole-body collision avoidance, and motion feasibility for manipulation inside boxes and shelves.
+    \item \textbf{Approach:} Combined multi-sphere geometry, goal-state generation, Bi-RRT* search, and MINCO trajectory optimization, with hardware validation. Mean success rate increased from \textbf{57.3\% to 96.0\%} across six trajectory-optimization comparisons.
+  \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{2023.12--2024.09}
+  \textbf{Safe Motion Planning for Aerial Manipulators in Confined Spaces}
+\end{twocolentry}
+\begin{onecolentry}
+  \begin{highlights}
+    \item \textbf{Research:} End-effector-pose-oriented coupled planning addressing conservative spherical collision envelopes and grasping constraints on end-effector orientation.
+    \item \textbf{Approach:} Modeled whole-body collision geometry with dynamic convex polyhedra; jointly optimized vehicle and joint trajectories within safe corridors subject to end-effector position and orientation constraints. Hardware tests demonstrated obstacle avoidance and grasping; trajectory execution time decreased by \textbf{3.1\%--15.6\%} versus a spherical-envelope baseline in two scenarios.
+  \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{2022.03--2023.10}
+  \textbf{Robust Control and Visual Servoing for Aerial Manipulators}
+\end{twocolentry}
+\begin{onecolentry}
+  \begin{highlights}
+    \item \textbf{Research:} Hierarchical image-based visual servoing and low-level compensation for UAV underactuation and vehicle--arm dynamic coupling.
+    \item \textbf{Approach:} Used kinematic and dynamic models to hierarchically allocate desired camera velocities and compensate for center-of-mass shifts and arm-induced forces/torques. Validated low-level compensation in Gazebo and on hardware; Simulink comparisons showed visual-servo convergence under feature-position uncertainty and image noise, with reduced initial oscillations.
+  \end{highlights}
+\end{onecolentry}
+
+\newpage
+% Fit awards and academic service on two pages at the existing font size.
+\linespread{0.90}\selectfont
+\titlespacing{\section}{-1pt}{0.15 cm}{0.1 cm}
+\section{Other Experience}
+\begin{twocolentry}{2026.07--2026.08}
+  \textbf{Booster Robotics}, Robotics Algorithm Intern
+\end{twocolentry}
+\begin{onecolentry}
+  \begin{highlights}
+    \item Developed execution-level obstacle avoidance for humanoid soccer: a nonholonomic CBF-QP velocity filter accounting for limited lateral motion, obstacles, field boundaries, and actuator limits, with reverse-motion recovery. Contributed to an RL simulation platform; achieved stable \textbf{44--45 Hz} publication of two first-person RGB streams via MuJoCo--ROS2 using off-screen rendering and shared memory.
+  \end{highlights}
+\end{onecolentry}
+\begin{twocolentry}{2024.06--2024.07}
+  \textbf{Shenyang Institute of Automation, Chinese Academy of Sciences}
+\end{twocolentry}
+\begin{onecolentry}
+  Visiting Student
+  \begin{highlights}
+    \item Developed execution-level planning for two-team heterogeneous UAV--UGV games. Parsed high-level goals and action commands; implemented task-phase transitions and UAV action generation using finite-state machines.
+  \end{highlights}
+\end{onecolentry}
+
+\section{Publications and Patents}
+\begin{onecolentry}
+  \begin{enumerate}[label={[\arabic*]}, leftmargin=0.7cm, topsep=0.1cm, itemsep=0.1cm, parsep=0pt]
+    \interlinepenalty=10000
+    \raggedright
+    \item \textbf{Zhaopeng Zhang}, Hai Yu, Wei He, et al., A Collision-Aware Motion Planning Framework With Goal State Generation for Aerial Manipulation in Constrained Environments. \textit{IEEE Transactions on Industrial Electronics}, Early Access, 2026. \hrefWithoutArrow{https://doi.org/10.1109/TIE.2026.3748210}{\color{black}DOI:~10.1109/TIE.2026.3748210}. (\textbf{CAS Q1, Top})
+    \item \textbf{Zhaopeng Zhang}, Hai Yu, Yi Chai, et al., An End-Effector-Oriented Coupled Motion Planning Method for Aerial Manipulators in Constrained Environments. \textit{IEEE/ASME Transactions on Mechatronics}, vol. 30, no. 6, pp. 6027--6037, 2025. (\textbf{CAS Q1, Top})
+    \item \textbf{Zhaopeng Zhang}, Shizhen Wu, Chenfeng Guo, et al., Real-Time Whole-Body Motion Planning for Aerial Manipulators With Certified Workspace Feasibility. \textit{IEEE Robotics and Automation Letters}, under review. (\textbf{CAS Q2, Top})
+    \item \textbf{Zhaopeng Zhang}, Wei He, Xiao Liang, et al., Visual servoing control for aerial manipulator via hierarchical motion decomposition. \textit{Control Theory \& Applications}, vol. 40, no. 5, 2024 (in Chinese). (\textbf{EI-indexed})
+    \item Xiao Liang, \textbf{Zhaopeng Zhang}, Wei He, et al., A motion control method and system for aerial manipulators in constrained environments. \textit{Chinese invention patent}, 2026 (title translated from Chinese).
+    \item Kexin Cai, \textbf{Zhaopeng Zhang}, Hai Yu, et al., An Impact Mitigation Strategy in Hammering Tasks for Aerial Manipulator: Analyses and Experiments. \textit{IEEE/ASME Transactions on Mechatronics}, vol. 31, no. 5, pp. 5734--5744, 2026. (\textbf{CAS Q1, Top; second author})
+    \item Hai Yu, \textbf{Zhaopeng Zhang}, Tengfei Pei, et al., Visual Servoing-Based Anti-Swing Control of Cable-Suspended Aerial Transportation Systems With Variable-Length Cable. \textit{IEEE Transactions on Automation Science and Engineering}, vol. 22, pp. 5955--5965, 2025. (\textbf{CAS Q2, Top; second author})
+    \item Chenfeng Guo, Chen Su, \textbf{Zhaopeng Zhang}, et al., PEMTRS: Perception-Enhanced Memory With Temporal Region Selection for Vision-Based Multirotor Navigation. \textit{IEEE Robotics and Automation Letters}, vol. 11, no. 7, pp. 7884--7891, 2026. (\textbf{CAS Q2, Top; third author})
+  \end{enumerate}
+\end{onecolentry}
+
+\section{Awards and Honors}
+\begin{onecolentry}
+  \begin{highlights}
+    \item \textbf{Outstanding Scientific Research Achievement Innovation Award} (team project award), 28th China Hi-Tech Fair, Nov. 2026. Project: Autonomous Aerial Manipulator System for Aerial Operations; awarded institution: Nankai University Shenzhen Research Institute.
+    \item \textbf{First Prize}, 2024 North China Five-Province University Student Robotics Competition, Artificial Intelligence and Creative Robot Design category
+    \item \textbf{Graduate:} Scholarship for Recommended Graduate Admission (2021); Gongneng Scholarship (2022, 2024, 2026); Outstanding Student Award (2026)
+    \item \textbf{Undergraduate:} Gongneng Scholarship (2019, 2020)
+  \end{highlights}
+\end{onecolentry}
+
+\section{Skills}
+\begin{onecolentry}
+  \begin{highlights}
+    \item \textbf{Programming and Tools:} C++, Python, ROS/ROS2, Git, Isaac/MuJoCo/Gazebo, NLopt/PyTorch
+    \item \textbf{Methods:} Forward/inverse kinematics and dynamics, reinforcement learning, path planning, trajectory optimization
+    \item \textbf{Hardware:} PX4 flight controllers, Dynamixel servos, RealSense cameras, Livox Mid360 LiDAR
+  \end{highlights}
+\end{onecolentry}
+
+\section{Academic Service}
+\begin{onecolentry}
+  \begin{highlights}
+    \item \textbf{Journal Reviewer:} IEEE Robotics and Automation Letters (RA-L), Nonlinear Dynamics, Acta Automatica Sinica
+    \item \textbf{Conference Reviewer:} ICRA, CCC, CCDC
+  \end{highlights}
 \end{onecolentry}
 
 \end{document}

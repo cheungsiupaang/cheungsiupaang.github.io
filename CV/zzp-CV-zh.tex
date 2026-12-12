@@ -1,8 +1,8 @@
 % !TeX program = xelatex
 % !TeX encoding = UTF-8
-\documentclass[10pt, letterpaper]{article}
+\documentclass[11pt, a4paper]{article}
 
-\usepackage[ignoreheadfoot, top=0.6cm, bottom=0.5cm, left=0.3cm, right=0.3cm, footskip=1cm]{geometry}
+\usepackage[ignoreheadfoot, top=0.6cm, bottom=0.5cm, left=0.8cm, right=0.8cm, footskip=1cm]{geometry}
 \usepackage{iftex}
 \ifPDFTeX%
   \usepackage[utf8]{inputenc}
@@ -18,7 +18,7 @@
 \definecolor{primaryColor}{RGB}{0, 79, 144}
 \usepackage{enumitem}
 \usepackage{fontawesome5}
-\usepackage{amsmath}
+\usepackage{amsmath,amsfonts}
 \usepackage[
   pdftitle={Zhang Zhaopeng CV},
   pdfauthor={Zhang Zhaopeng},
@@ -46,10 +46,19 @@
 \setlength{\parindent}{0pt}
 \setlength{\topskip}{0pt}
 \setlength{\columnsep}{0cm}
+\linespread{1.4}
 
-\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}{\color{gray!40}\titlerule}]
+% 正文字号小幅放大, 并保留原有行距倍率。
+\let\cvOriginalNormalSize\normalsize
+\renewcommand{\normalsize}{%
+  \cvOriginalNormalSize
+  \fontsize{11.5pt}{14.3pt}\selectfont
+}
+\normalsize
 
-\titlespacing{\section}{-1pt}{0.3 cm}{0.2 cm}
+\titleformat{\section}{\bfseries\fontsize{15pt}{18.9pt}\selectfont}{}{0pt}{}[\vspace{1pt}{\color{gray!40}\titlerule}]
+
+\titlespacing{\section}{-1pt}{0.3 cm}{0.15 cm}
 
 \renewcommand\labelitemi{$\circ$}
 \newenvironment{highlights}{
@@ -102,21 +111,41 @@
   }%
 }
 
-\newcommand{\placecvphoto}{
-  \IfFileExists{Zhaopeng_Zhang.pdf}{
+\newcommand{\placecvlogo}{
+  \IfFileExists{../images/nankai-logo.png}{
     \AddToShipoutPictureFG*{
       \put(
-        \LenToUnit{\paperwidth-2.5cm},
-        \LenToUnit{\paperheight-3.0cm}
-      ){\includegraphics[width=2.2cm,page=1]{Zhaopeng_Zhang.pdf}}
+        \LenToUnit{1cm},
+        \LenToUnit{\paperheight-1.8cm}
+      ){\includegraphics[height=1.3cm,keepaspectratio]{../images/nankai-logo.png}}
     }%
   }{
-    \IfFileExists{CV/Zhaopeng_Zhang.pdf}{
+    \IfFileExists{images/nankai-logo.png}{
       \AddToShipoutPictureFG*{
         \put(
-          \LenToUnit{\paperwidth-2.5cm},
-          \LenToUnit{\paperheight-3.0cm}
-        ){\includegraphics[width=2.2cm,page=1]{CV/Zhaopeng_Zhang.pdf}}
+          \LenToUnit{1cm},
+          \LenToUnit{\paperheight-1.8cm}
+        ){\includegraphics[height=1.3cm,keepaspectratio]{images/nankai-logo.png}}
+      }%
+    }{}
+  }
+}
+
+\newcommand{\placecvphoto}{
+  \IfFileExists{../images/zzp-2026-cv-white.jpg}{
+    \AddToShipoutPictureFG*{
+      \put(
+        \LenToUnit{\paperwidth-3.4cm},
+        \LenToUnit{\paperheight-4.1cm}
+      ){\includegraphics[width=3.0cm,height=3.6cm,keepaspectratio]{../images/zzp-2026-cv-white.jpg}}
+    }%
+  }{
+    \IfFileExists{images/zzp-2026-cv-white.jpg}{
+      \AddToShipoutPictureFG*{
+        \put(
+          \LenToUnit{\paperwidth-3.4cm},
+          \LenToUnit{\paperheight-4.1cm}
+        ){\includegraphics[width=3.0cm,height=3.6cm,keepaspectratio]{images/zzp-2026-cv-white.jpg}}
       }%
     }{}
   }
@@ -131,111 +160,182 @@
 \fi
 \newcommand{\AND}{\unskip\cleaders\copy\ANDbox\hskip\wd\ANDbox\ignorespaces}
 \newsavebox\ANDbox\sbox\ANDbox{}
+\newsavebox{\cvnamebox}
+\newsavebox{\cvwebsitebox}
+\newlength{\cvnamecenter}
 
 % \placelastupdatedtext%
+\placecvlogo
 \placecvphoto
+\vspace*{-0.1cm}
+\noindent
+\begin{minipage}[t]{\dimexpr\textwidth-2.8cm\relax}
 \begin{header}
-  \textbf{\fontsize{20 pt}{20 pt}\selectfont 张兆鹏}
-
-  \normalsize
-  \mbox{\hrefWithoutArrow{mailto:zhangzp@mail.nankai.edu.cn}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}zhangzp@mail.nankai.edu.cn}}%
-  \kern0.25cm
-  \AND%
-  \kern0.25cm
-  \mbox{\hrefWithoutArrow{tel:+86-13630482195}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}1363 048 2195}}%
-  \kern0.25cm
-  \AND%
-  \kern0.25cm
-  \mbox{\hrefWithoutArrow{https://cheungsiupaang.github.io/}{\color{black}{\footnotesize\faLink}\hspace*{0.13cm}cheungsiupaang.github.io}}%
+  \sbox{\cvnamebox}{\raisebox{-0.1cm}[\height][\depth]{\textbf{\fontsize{28.5pt}{28.5pt}\selectfont 张兆鹏}}}%
+  \sbox{\cvwebsitebox}{\fontsize{13pt}{20pt}\selectfont
+    \hrefWithoutArrow{https://cheungsiupaang.github.io/}{\color{black}{\small\faLink}\hspace*{0.18cm}cheungsiupaang.github.io}}%
+  \setlength{\cvnamecenter}{\linewidth-\wd\cvwebsitebox-0.5cm-0.5\wd\cvnamebox}%
+  % 姓名与个人主页共用同一水平中心。
+  \makebox[\linewidth][l]{%
+    \hspace*{\cvnamecenter}%
+    \makebox[0pt][c]{\usebox{\cvnamebox}}%
+  }\par
+  \nointerlineskip\vspace{0.50cm}
+  \makebox[\linewidth][l]{%
+    \hspace*{\cvnamecenter}%
+    \makebox[0pt][c]{\usebox{\cvwebsitebox}}%
+  }\par
+  \nointerlineskip\vspace{0.40cm}
+  \fontsize{13pt}{20pt}\selectfont
+  \makebox[\linewidth][l]{%
+    % \hspace*{\cvnamecenter}%
+    \hspace*{\dimexpr\cvnamecenter+0.4cm\relax}%
+    \makebox[0pt][c]{%
+      \mbox{\hrefWithoutArrow{tel:+86-13630482195}{\color{black}{\small\faPhone*}\hspace*{0.18cm}1363 048 2195}}%
+      \kern0.35cm
+      \AND%
+      \kern0.35cm
+      \mbox{\hrefWithoutArrow{mailto:zhangzp@mail.nankai.edu.cn}{\color{black}{\small\faEnvelope[regular]}\hspace*{0.18cm}zhangzp@mail.nankai.edu.cn}}%
+    }%
+  }%
 \end{header}
+\end{minipage}
+\par
 
-\section{个人基本情况}
-\begin{onecolentry}
-  \begin{highlights}
-    \item \textbf{博三在读}, 每周可实习4天以上, 可连续实习至少4个月
-    \item \textbf{研究方向}: 运动规划, 运动控制, 任务规划, 无人机, 飞行机械臂等
-  \end{highlights}
-\end{onecolentry}
-
-\vspace{-0.3 cm}
+% 将页眉下方的部分留白分配给上面的三行, 保持正文起始位置。
+\vspace{0.02cm}
 \section{教育背景}
-% 本科
-\begin{twocolentry}{2017.9--2021.6}
-  \textbf{南开大学}, 人工智能学院, 自动化专业, 学士
-\end{twocolentry}
-\begin{onecolentry}
-  专业成绩排名: 2/41,~~主修课程: 机器人学、强化学习、机器视觉、人工智能导论、控制理论等
-\end{onecolentry}
-
-% 硕博连读
 \begin{twocolentry}{2021.9--2027.6}
-  \textbf{南开大学}, 机器人与信息自动化研究所, 控制科学与工程, 硕博连读
+  \textbf{{\fontsize{12.5pt}{16.8pt}\selectfont 南开大学}, 控制科学与工程, 硕博连读}
 \end{twocolentry}
 \begin{onecolentry}
-  研究方向: 受限空间中飞行机械臂的视觉伺服控制、运动规划与任务规划,~~导师: 韩建达教授
+  研究方向: 受限空间中飞行机械臂的全身运动规划, 导师: 韩建达~教授, 梁潇 教授
 \end{onecolentry}
 
-\vspace{-0.3 cm}
+\begin{twocolentry}{2017.9--2021.6}
+  \textbf{{\fontsize{12.5pt}{16.8pt}\selectfont 南开大学}, 自动化, 学士}
+\end{twocolentry}
+\begin{onecolentry}
+  专业成绩排名: 2/41,~~主修课程: 机器人学, 强化学习, 控制理论等
+\end{onecolentry}
+
 \section{科研与项目经历}
-\begin{twocolentry}{2025.12--至今}
-  飞行机械臂的长时序任务规划
-  \begin{highlights}
-    \item 项目描述: 研究飞行机械臂在受限空间中执行长时序任务的规划方法, 包括任务分解、运动规划等方面
-  \end{highlights}
+\begin{twocolentry}{2026.5--至今}
+  \textbf{基于强化学习的在线轨迹修正(在研)}
 \end{twocolentry}
-
-\begin{twocolentry}{2024.9--2025.11}
-  未知环境中飞行机械臂的自主导航与避障
-  \begin{highlights}
-    \item 项目描述: 现有方法通过收缩机械臂来实现飞行机械臂在受限空间中的避障, 但该种方案运动效率较低
-    \vspace{-0.1 cm}
-    \item 解决方案: 集成Livox Mid360激光雷达与Fast-LIO算法实现对自身定位与环境的感知, 使用混合A*等路径搜索算法, 以及基于多项式与B样条曲线的轨迹优化方法, 利用NLopt优化库进行优化问题解算, 实现飞行机械臂在受限空间中的快速轨迹生成及自主导航
-  \end{highlights}
-\end{twocolentry}
-
-\begin{twocolentry}{2023.6--2024.8}
-  飞行机械臂操作类任务的运动规划与控制
-   \begin{highlights}
-    \item 项目描述: 针对飞行机械臂在执行操作任务时的避障与稳定性问题, 研究其运动规划与控制方法
-    \vspace{-0.1 cm}
-    \item 解决方案: 利用BiRRT算法在系统构型空间中进行全身路径搜索, 利用基于MINCO的轨迹优化方法生成无碰撞轨迹并在受限环境中完成了飞行抓取任务的实验验证; 以及协助研究飞行机械臂执行飞行锤击任务的运动规划方法, 并成功实现飞行锤击任务
-  \end{highlights}
-\end{twocolentry}
-
-\begin{twocolentry}{2022.3--2023.5}
-  飞行机械臂的鲁棒控制与视觉伺服控制
-  \begin{highlights}
-    \item 项目描述: 机械臂赋予无人机主动作业能力, 但其运动控制较为复杂, 尤其机械臂运动会对无人机造成扰动
-    \vspace{-0.1 cm}
-    \item 解决方案: 搭建Gazebo仿真模型及飞行机械臂硬件系统, 使用基于前馈补偿的控制方法实现了飞行机械臂的鲁棒控制, 代码已在GitHub上开源; 提出了一种基于分层运动分解的飞行机械臂视觉伺服控制方法, 将运动分解为视觉伺服与动力学控制两层, 实现了对飞行机械臂的鲁棒视觉伺服控制
-  \end{highlights}
-\end{twocolentry}
-
-\vspace{-0.3 cm}
-\section{论文成果}
 \begin{onecolentry}
-An End-Effector-Oriented Coupled Motion Planning Method for Aerial Manipulators in Constrained Environments, \textit{IEEE/ASME Transactions on Mechatronics} 发表, 第一作者, 代码已开源
-
-A Safety-Aware Motion Planning Framework with Goal State Generation for Aerial Manipulation in Constrained Environments, \textit{IEEE Transactions on Industrial Electronics} 在审, 第一作者
-
-Real-time Whole-body Motion Planning for Aerial Manipulators Without Pre-built Maps, \textit{IEEE/ASME Transactions on Mechatronics} 在审, 第一作者
-
-An Impact Mitigation Strategy in Hammering Tasks for Aerial Manipulator: Analyses and Experiments, \textit{IEEE/ASME Transactions on Mechatronics} 发表, 第二作者
-
+  \begin{highlights}
+    \item \textbf{研究内容:} 面向负载扰动、模型误差与时延引起的跟踪偏差, 研究兼顾跟踪精度与避碰的在线轨迹修正
+    \item \textbf{解决方案:} 基于 Isaac Sim 构建闭环仿真环境, 用 PPO 残差策略融合轨迹与碰撞风险信息, 在线修正7维轨迹; 已完成关键模块测试, 当前处于 PPO 训练联调阶段
+  \end{highlights}
 \end{onecolentry}
 
-\vspace{-0.3 cm}
+\begin{twocolentry}{2025.8--2026.4}
+  \textbf{未知环境中的自主导航与避障}
+\end{twocolentry}
+\begin{onecolentry}
+  \begin{highlights}
+    \item \textbf{研究内容:} 面向未知环境中固定臂形避障保守的问题, 研究多旋翼引导轨迹与末端轨迹协同的实时导航
+    \item \textbf{解决方案:} 融合 Mid360/FAST-LIO2 定位建图, 利用 B 样条凸包性质约束末端轨迹的工作空间可达性; 完成未知环境自主穿环与跨障实机验证, 三个仿真场景的平均单次规划耗时为 \textbf{2.24--2.77 ms}
+  \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{2024.10--2025.7}
+  \textbf{受限空间中操作任务的运动规划}
+\end{twocolentry}
+\begin{onecolentry}
+  \begin{highlights}
+    \item \textbf{研究内容:} 面向箱体、货架等高受限空间操作, 研究兼顾末端位姿、全身避碰与运动可行性的轨迹规划
+    \item \textbf{解决方案:} 融合多球包络、目标状态生成及 Bi-RRT*路径搜索及基于 MINCO 的轨迹优化, 完成实机验证; 6组轨迹优化对比中, 平均成功率从 \textbf{57.3\% 提升至96.0\%}
+  \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{2023.12--2024.9}
+  \textbf{受限空间中飞行机械臂的安全规划}
+\end{twocolentry}
+\begin{onecolentry}
+  \begin{highlights}
+    \item \textbf{研究内容:} 针对球形包络避障保守、末端姿态影响抓取的问题, 研究面向末端位姿的机臂耦合运动规划
+    \item \textbf{解决方案:} 以动态凸多面体建模全身碰撞, 在安全走廊内联合优化机体与关节轨迹, 约束末端位置与姿态; 完成避障与抓取实机验证, 两个场景中较球形包络基线的轨迹执行时间缩短 \textbf{3.1\%--15.6\%}
+  \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{2022.3--2023.10}
+  \textbf{飞行机械臂的鲁棒控制与视觉伺服控制}
+\end{twocolentry}
+\begin{onecolentry}
+  \begin{highlights}
+    \item \textbf{研究内容:} 面向无人机欠驱动与机臂动力学耦合, 研究基于图像反馈的分层视觉伺服与底层补偿控制
+    \item \textbf{解决方案:} 基于运动学与动力学模型, 分层分配相机期望速度, 补偿质心偏移及机械臂产生的力/力矩; 完成底层补偿控制的 Gazebo 与实机验证, 视觉伺服经 Simulink 对比验证, 在特征位置不确定及图像噪声下保持收敛, 减小起始阶段振荡
+  \end{highlights}
+\end{onecolentry}
+
+\section{其他经历}
+\begin{twocolentry}{2026.7--2026.8}
+  \textbf{加速进化有限公司}, 机器人算法实习生
+\end{twocolentry}
+\begin{onecolentry}
+  \begin{highlights}
+    \item 负责人形机器人足球执行层避障, 针对横移受限设计基于非完整运动学的 CBF-QP 速度滤波, 统一约束障碍物、场地边界与执行器限幅并实现后退脱困; 参与强化学习仿真平台搭建, 通过离屏渲染与共享内存实现 MuJoCo--ROS2 双路第一人称 RGB 图像稳定发布 44--45 Hz
+  \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{2024.6--2024.7}
+    \textbf{中国科学院沈阳自动化研究所}, 访问学生
+\end{twocolentry}
+\begin{onecolentry}
+  \begin{highlights}
+    \item 面向无人机与无人车的两方异构多机器人博弈, 负责执行层规划模块开发, 解析策略端目标与动作指令, 基于有限状态机实现任务阶段切换与无人机动作生成
+  \end{highlights}
+\end{onecolentry}
+
+\Needspace{6\baselineskip}
+\section[论文与专利成果]{论文与专利成果\hfill{\normalfont\small \textsuperscript{\dag}为通讯作者}}
+\begin{onecolentry}
+  \begin{enumerate}[label={[\arabic*]}, leftmargin=0.7cm, topsep=0.1cm, itemsep=0.1cm, parsep=0pt]
+    \interlinepenalty=10000
+    \raggedright
+    \item \textbf{Zhaopeng Zhang}, Shizhen Wu, Chenfeng Guo, Hai Yu, Xiao Liang\textsuperscript{\dag}, Jianda Han\textsuperscript{\dag}, ``Real-Time Whole-Body Motion Planning for Aerial Manipulators With Certified Workspace Feasibility'', \textit{IEEE Robotics and Automation Letters}, Accepted. (\textbf{SCI二区Top})
+    \item \textbf{Zhaopeng Zhang}, Hai Yu, Wei He, Yongchun Fang, Jianda Han\textsuperscript{\dag}, Xiao Liang\textsuperscript{\dag}, ``A Collision-Aware Motion Planning Framework With Goal State Generation for Aerial Manipulation in Constrained Environments'', \textit{IEEE Transactions on Industrial Electronics}, Early Access, 2026.
+    \hrefWithoutArrow{https://doi.org/10.1109/TIE.2026.3748210}{\color{black}DOI:~10.1109/TIE.2026.3748210}.~(\textbf{SCI一区Top})
+    \item \textbf{Zhaopeng Zhang}, Hai Yu, Yi Chai, Zhichao Yang, Xiao Liang\textsuperscript{\dag}, Yongchun Fang, Jianda Han, ``An End-Effector-Oriented Coupled Motion Planning Method for Aerial Manipulators in Constrained Environments'', \textit{IEEE/ASME Transactions on Mechatronics}, vol. 30, no. 6, pp. 6027--6037, 2025.~(\textbf{SCI一区Top})
+    \item \textbf{张兆鹏}, 何慰, 梁潇\textsuperscript{\dag}, 韩建达, 方勇纯, ``基于分层运动分解的飞行机械臂视觉伺服控制'', \textit{控制理论与应用}, vol. 40, no. 5, 2024.~(\textbf{EI源刊})
+    \item \textbf{Zhaopeng Zhang}, Xiao Liang\textsuperscript{\dag}, Zhuang Zhang, Jianda Han\textsuperscript{\dag}, ``An Anti-Swing Controller for Aerial Transportation System with Flexible Suspending Rope'', \textit{5th Asian Conference on Artificial Intelligence Technology (ACAIT)}, pp. 59--64, 2021.
+    \hrefWithoutArrow{https://doi.org/10.1109/ACAIT53529.2021.9731307}{\color{black}DOI:~10.1109/ACAIT53529.2021.9731307}.
+    \item 梁潇, \textbf{张兆鹏}, 何慰, 等, 一种受限空间中飞行机械臂的运动控制方法及系统, \textit{中国发明专利}, 2026.
+    \item Kexin Cai, \textbf{Zhaopeng Zhang}, Hai Yu, Zhichao Yang, Yongchun Fang, Jianda Han, Xiao Liang\textsuperscript{\dag}, ``An Impact Mitigation Strategy in Hammering Tasks for Aerial Manipulator: Analyses and Experiments'', \textit{IEEE/ASME Transactions on Mechatronics}, vol. 31, no. 5, pp. 5734--5744, 2026.~\mbox{(\textbf{SCI一区Top, 第二作者})}
+    \item Hai Yu, \textbf{Zhaopeng Zhang}, Tengfei Pei, Jianda Han, Yongchun Fang, Xiao Liang\textsuperscript{\dag}, ``Visual Servoing-Based Anti-Swing Control of Cable-Suspended Aerial Transportation Systems With Variable-Length Cable'', \textit{IEEE Transactions on Automation Science and Engineering}, vol. 22, pp. 5955--5965, 2025.~\mbox{(\textbf{SCI二区Top, 第二作者})}
+    \item Chenfeng Guo, Chen Su, \textbf{Zhaopeng Zhang}, Jianda Han, Yongchun Fang, Xiao Liang\textsuperscript{\dag}, ``PEMTRS:~Perception-Enhanced Memory With Temporal Region Selection for Vision-Based Multirotor Navigation'', \textit{IEEE Robotics and Automation Letters}, vol. 11, no. 7, pp. 7884--7891, 2026.~\mbox{(\textbf{SCI二区Top, 第三作者})}
+  \end{enumerate}
+\end{onecolentry}
+
+\needspace{10\baselineskip}
+\section{奖项}
+\begin{onecolentry}
+  \begin{highlights}
+    \item 第二十八届中国国际高新技术成果交易会\textbf{优秀科研成果创新奖} (2026年11月，团队项目奖)。获奖项目：面向空中作业的自主飞行机械臂系统；获奖单位：南开大学深圳研究院。
+    \item 2024年华北五省 (市、自治区) 大学生机器人大赛\textbf{一等奖} (人工智能与机器人创意设计赛)
+    \item \textbf{硕博}: 推免奖学金 (2021), 公能奖学金 (2022, 2024, 2026), 三好学生 (2026)
+    \item \textbf{本科}: 公能奖学金 (2019, 2020)
+  \end{highlights}
+\end{onecolentry}
+
 \section{技能}
 \begin{onecolentry}
-  编程语言: C++, Python, MATLAB/Simulink
-  
-  机器人软件: ROS, Gazebo, RViz, NLopt, CasADi, PCL
+  \begin{highlights}
+    \item 编程与工具: C++, Python, ROS/ROS2, Git, Isaac/MuJoCo/Gazebo, NLopt/PyTorch
+    \item 算法与理论: 正/逆运动学/动力学, 强化学习, 路径规划, 轨迹优化
+    \item 硬件平台: PX4飞控, Dynamixel舵机, RealSense相机, Livox Mid360激光雷达
+  \end{highlights}
+\end{onecolentry}
 
-  机器人硬件: PX4飞控, Robotis Dynamixel舵机, Intel RealSense相机, Livox Mid360激光雷达
 
-  机器人理论：正/逆运动学, 微分平坦, 运动规划, 运动控制, A*/RRT等路径搜索算法, BSpline, MINCO等优化方法
-
-  语言能力：中文(母语), 英语(CET-6, 461)
+\section{学术兼职}
+\begin{onecolentry}
+  \begin{highlights}
+    \item \textbf{期刊审稿人：} IEEE Robotics and Automation Letters (RA-L), Nonlinear Dynamics, Acta Automatica Sinica
+    \item \textbf{会议审稿人：} ICRA, CCC, CCDC
+  \end{highlights}
 \end{onecolentry}
 
 \ifPDFTeX%
