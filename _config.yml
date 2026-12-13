@@ -8,7 +8,7 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-title                    : "Cheung Siupaang / Zhang Zhaopeng"
+title                    : "Zhaopeng Zhang | Robotics, Aerial Manipulation"
 title_separator          : "-"
 name                     : &name "Cheung Siupaang"
 description              : &description "PhD Candidate of Nankai University"
@@ -24,7 +24,7 @@ author:
   # Biographic information
   # avatar           : "zzp.png"
   avatar           : "zzp2025iros.jpeg"
-  name             : "张兆鹏"
+  name             : "zhaopeng zhang (张兆鹏)"
   pronouns         : # example: "she/her" 
   bio              : "PhD Candidate in Robotics"
   location         : "Tianjin, China"
