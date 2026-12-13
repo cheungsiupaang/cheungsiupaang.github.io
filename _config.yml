@@ -8,7 +8,7 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-title                    : "Zhaopeng Zhang | Robotics, Aerial Manipulation"
+title                    : "Zhaopeng Zhang | Aerial Robotics"
 title_separator          : "-"
 name                     : &name "Cheung Siupaang"
 description              : &description "PhD Candidate of Nankai University"
