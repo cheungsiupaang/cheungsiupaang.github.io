@@ -13,6 +13,8 @@ I'm a Ph.D. candidate in College of Artificial Intelligence, Nankai University, 
 
 My research interest includes robotics, aerial manipulators, and motion planning.
 
+My research focuses on whole-body motion planning and trajectory optimization for aerial manipulators, with an emphasis on collision avoidance in constrained environments and real-time navigation in unknown environments. I develop methods that coordinate the multirotor and robotic arm to enable safe and efficient aerial manipulation.
+
 Fun Fact: Zhang Zhaopeng is my name in Mandarin, and Cheung Siupaang is my name in Cantonese.
 
 📄 [CV](/CV/zzp-CV.pdf)
