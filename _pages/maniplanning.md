@@ -60,7 +60,7 @@ Given the initial state, target end-effector pose, and an ESDF map, the planner 
   <a href="{{ '/assets/images/projects/maniplanning/framework.png' | relative_url }}">
     <img src="{{ '/assets/images/projects/maniplanning/framework.png' | relative_url }}" width="1408" height="616" loading="lazy" alt="ManiPlanning framework: target pose, start state and ESDF map feed goal state generation, path searching and collision-aware trajectory optimization.">
   </a>
-  <figcaption>Method overview (Fig. 3 in the paper). Goal state generation and path searching operate in configuration space; trajectory optimization operates on the spatial-temporal parameters of the flat outputs.</figcaption>
+  <figcaption>Method overview. Goal state generation and path searching operate in configuration space; trajectory optimization operates on the spatial-temporal parameters of the flat outputs.</figcaption>
 </figure>
 
 </section>
