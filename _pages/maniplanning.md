@@ -17,8 +17,6 @@ project_authors:
 resources:
   - label: Paper
     url: https://doi.org/10.1109/TIE.2026.3748210
-  - label: PDF
-    url: /files/TIE-2026.pdf
   - label: Code
     url: https://github.com/cheungsiupaang/ManiPlanner
   - label: Video

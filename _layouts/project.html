@@ -19,11 +19,19 @@
           {% for entry in page.project_authors %}
             {% assign person = site.data.project_authors[entry.id] %}
             <li>
-              {% if person.url %}<a href="{{ person.url | escape }}">{{ person.name | escape }}</a>{% else %}<span>{{ person.name | escape }}</span>{% endif %}{% unless forloop.last %}<span class="author-comma">,</span>{% endunless %}
+              {% if person.url %}<a href="{{ person.url | escape }}">{{ person.name | escape }}</a>{% else %}<span>{{ person.name | escape }}</span>{% endif %}{% if entry.affiliations %}<sup>{{ entry.affiliations | join: "," }}</sup>{% endif %}{% unless forloop.last %}<span class="author-comma">,</span>{% endunless %}
             </li>
           {% endfor %}
         </ul>
-        {% if page.affiliation %}<p class="project-affiliation">{{ page.affiliation | escape }}</p>{% endif %}
+        {% if page.affiliations %}
+        <p class="project-affiliation">
+          {% for affiliation in page.affiliations %}
+            <sup>{{ forloop.index }}</sup>{{ affiliation | escape }}{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        </p>
+        {% elsif page.affiliation %}
+        <p class="project-affiliation">{{ page.affiliation | escape }}</p>
+        {% endif %}
         {% if page.venue %}<p class="project-venue">{{ page.venue | escape }}</p>{% endif %}
         {% if page.resources and page.resources.size > 0 %}
         <div class="project-resources" aria-label="Paper resources">

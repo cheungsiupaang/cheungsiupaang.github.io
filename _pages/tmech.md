@@ -18,8 +18,6 @@ project_authors:
 resources:
   - label: Paper
     url: https://ieeexplore.ieee.org/document/10943237
-  - label: PDF
-    url: /files/TMech.pdf
   - label: Code
     url: https://github.com/cheungsiupaang/Safe-Planner
   - label: Video
@@ -57,7 +55,7 @@ The planner represents the multirotor position, yaw angle, and robotic arm joint
   <a href="{{ '/assets/images/projects/tmech/framework.png' | relative_url }}">
     <img src="{{ '/assets/images/projects/tmech/framework.png' | relative_url }}" width="1000" height="564" loading="lazy" alt="Trajectory optimization framework combining initial and goal states, continuity, dynamic convex polyhedron safety constraints, and dynamic limits to generate multirotor and arm trajectories simultaneously.">
   </a>
-  <figcaption>Trajectory optimization framework. <a href="{{ '/files/TMech.pdf' | relative_url }}#page=4">Figure 3 in the paper.</a></figcaption>
+  <figcaption>Trajectory optimization framework.</figcaption>
 </figure>
 
 </section>
