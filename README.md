@@ -15,7 +15,7 @@ Open <http://localhost:4000>.
 
 - `_pages/about.md`: homepage sections
 - `_includes/publications-list.html`: publication list shared by the homepage and `/publications/`
-- `_pages/ringo.md` and `_pages/tmech.md`: project pages
+- `_pages/onlineplanning.md` and `_pages/tmech.md`: project pages
 - `_publications/`: publication images and styles
 - `CV/zzp-CV.pdf`: downloadable CV
 

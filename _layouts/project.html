@@ -10,6 +10,7 @@
     <link rel="preload" href="{{ '/assets/fonts/project/google-sans-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ '/assets/fonts/project/noto-sans-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/project.css' | relative_url }}">
+    {% if page.project_stylesheet %}<link rel="stylesheet" href="{{ page.project_stylesheet | relative_url }}">{% endif %}
   </head>
   <body>
     <main id="main" class="project">
