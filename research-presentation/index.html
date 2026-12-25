@@ -1,0 +1,41 @@
+---
+layout: null
+sitemap: false
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>受限空间中飞行机械臂的全身运动规划 · 张兆鹏</title>
+  <style>
+    body { margin: 0; background: #f5f7fa; color: #152d47; font: 16px/1.6 system-ui, sans-serif; }
+    main { width: min(92%, 980px); margin: clamp(24px, 5vh, 60px) auto; }
+    header, footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    header { color: #136966; font-weight: 600; }
+    header span { border-left: 4px solid; padding-left: 12px; }
+    h1 { font-size: clamp(23px, 4vw, 36px); line-height: 1.35; margin: 20px 0 8px; }
+    p, footer { color: #506177; font-size: 15px; }
+    p { margin: 0 0 24px; }
+    video { display: block; width: 100%; aspect-ratio: 16/9; background: #101c2c; border-radius: 10px; }
+    footer { margin-top: 18px; }
+    a { color: #106460; text-underline-offset: 4px; }
+    footer a { padding: 9px 16px; background: #106460; color: white; text-decoration: none; border-radius: 6px; }
+    footer a:hover { background: #094b48; }
+  </style>
+</head>
+<body>
+  {% assign video = '/files/张兆鹏-博士期间主要研究工作汇报.mp4' | relative_url | append: '?v=2' %}
+  <main>
+    <header><span>博士期间主要研究工作汇报</span><a href="{{ '/' | relative_url }}">个人主页</a></header>
+    <h1>受限空间中飞行机械臂的全身运动规划</h1>
+    <p>张兆鹏 · 南开大学人工智能学院</p>
+    <video controls playsinline preload="metadata" aria-label="张兆鹏博士期间主要研究工作汇报" src="{{ video }}"></video>
+    <footer>
+      <span>10 分 25 秒 · MP4 · 约 56 MB</span>
+      <a href="{{ video }}" download>下载原视频</a>
+    </footer>
+  </main>
+</body>
+</html>
