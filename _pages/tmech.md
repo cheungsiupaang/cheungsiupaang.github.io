@@ -2,7 +2,6 @@
 layout: project
 project_stylesheet: /assets/css/planning.css
 project_media: /files/safeplanning
-figure_format: png
 title: "An End-Effector-Oriented Coupled Motion Planning Method for Aerial Manipulators in Constrained Environments"
 permalink: /tmech/
 author_profile: false
@@ -220,6 +219,6 @@ With the time weight set to 1, removing the penalty on arm acceleration increase
 
 Zhaopeng Zhang, Hai Yu, Yi Chai, Zhichao Yang, Xiao Liang, Yongchun Fang, and Jianda Han. “[An End-Effector-Oriented Coupled Motion Planning Method for Aerial Manipulators in Constrained Environments](https://ieeexplore.ieee.org/document/10943237).” *IEEE/ASME Transactions on Mechatronics*, vol. 30, no. 6, pp. 6027–6037, December 2025.
 
-[DOI 10.1109/TMECH.2025.3550562](https://doi.org/10.1109/TMECH.2025.3550562) · [Code on GitHub](https://github.com/cheungsiupaang/Safe-Planner) · [Full video](https://www.youtube.com/watch?v=0KmbkZefSSk)
+[DOI 10.1109/TMECH.2025.3550562](https://ieeexplore.ieee.org/document/10943237) · [Code on GitHub](https://github.com/cheungsiupaang/Safe-Planner) · [Full video](https://www.youtube.com/watch?v=0KmbkZefSSk)
 
 </section>

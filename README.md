@@ -27,7 +27,10 @@ Open <http://localhost:4000>.
 | T-IE | `_pages/maniplanning.md` | `files/maniplanning/` |
 
 Each directory contains the publication card's `preview.gif`, paper figures in
-`figures/`, and flight videos and posters in `videos/`. The RA-L manuscript
-is at `files/onlineplanning/paper.pdf`.
+`figures/`, and flight videos and posters in `videos/`. The project pages
+link to IEEE Xplore. Keep manuscript and figure PDFs local.
+
+Only compiled CV PDFs are tracked in `CV/`. The LaTeX sources, photo and
+build files stay local.
 
 Generated output belongs in `_site/` and is intentionally not tracked.

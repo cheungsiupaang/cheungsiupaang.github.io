@@ -1,8 +1,8 @@
-{% assign figure_url = page.project_media | append: '/figures/' | append: include.file | relative_url %}
-{% assign original = figure_url | append: '.' | append: page.figure_format %}
+{% assign image_url = page.project_media | append: '/figures/' | append: include.file | append: '.png' | relative_url %}
+{% assign figure_url = include.paper_url | default: image_url %}
 <figure class="paper-figure">
-  <a href="{{ original }}" aria-label="Open Figure {{ include.number }} as {{ page.figure_format | upcase }}: {{ include.alt | escape }}">
-    <img src="{{ figure_url }}.png" width="{{ include.width }}" height="{{ include.height }}" loading="lazy" alt="{{ include.alt | escape }}">
+  <a href="{{ figure_url }}" aria-label="Open Figure {{ include.number }} {% if include.paper_url %}on IEEE Xplore{% else %}as PNG{% endif %}: {{ include.alt | escape }}">
+    <img src="{{ image_url }}" width="{{ include.width }}" height="{{ include.height }}" loading="lazy" alt="{{ include.alt | escape }}">
   </a>
-  <figcaption><a href="{{ original }}">Fig. {{ include.number }} ↗</a> {{ include.caption | escape }}</figcaption>
+  <figcaption><a href="{{ figure_url }}">Fig. {{ include.number }} ↗</a> {{ include.caption | escape }}</figcaption>
 </figure>

@@ -157,6 +157,10 @@ include:
   - _pages
   - files
 exclude:
+  - "CV/*.tex"
+  - "CV/*.synctex.gz"
+  - "CV/*.png"
+  - "files/**/*.pdf"
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

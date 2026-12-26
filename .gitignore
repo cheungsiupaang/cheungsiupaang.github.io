@@ -11,3 +11,12 @@
 *.aux
 
 *.log
+
+/_site/
+
+# Only publish compiled CVs.
+/CV/*
+!/CV/*.pdf
+
+# Keep manuscripts and original PDF figures local.
+/files/**/*.pdf

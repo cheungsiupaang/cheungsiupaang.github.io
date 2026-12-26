@@ -2,7 +2,6 @@
 layout: project
 project_stylesheet: /assets/css/planning.css
 project_media: /files/maniplanning
-figure_format: png
 title: "A Collision-Aware Motion Planning Framework With Goal State Generation for Aerial Manipulation in Constrained Environments"
 permalink: /maniplanning/
 author_profile: false
@@ -27,7 +26,7 @@ project_authors:
     affiliations: [1, 2]
 resources:
   - label: IEEE Xplore
-    url: https://doi.org/10.1109/TIE.2026.3748210
+    url: https://ieeexplore.ieee.org/document/11773317
   - label: Code
     url: https://github.com/cheungsiupaang/ManiPlanner
   - label: Video
@@ -279,8 +278,8 @@ We repeated the 0.25 m bin task with three, four and five arm joints. We held th
 
 <h2>Citation</h2>
 
-Zhaopeng Zhang, Hai Yu, Wei He, Yongchun Fang, Jianda Han, and Xiao Liang. “[A Collision-Aware Motion Planning Framework With Goal State Generation for Aerial Manipulation in Constrained Environments](https://doi.org/10.1109/TIE.2026.3748210).” *IEEE Transactions on Industrial Electronics*, early access, 2026.
+Zhaopeng Zhang, Hai Yu, Wei He, Yongchun Fang, Jianda Han, and Xiao Liang. “[A Collision-Aware Motion Planning Framework With Goal State Generation for Aerial Manipulation in Constrained Environments](https://ieeexplore.ieee.org/document/11773317).” *IEEE Transactions on Industrial Electronics*, early access, 2026.
 
-[DOI 10.1109/TIE.2026.3748210](https://doi.org/10.1109/TIE.2026.3748210) · [Planner code](https://github.com/cheungsiupaang/ManiPlanner) · [Flight controller](https://github.com/cheungsiupaang/PX4-Autopilot/)
+[DOI 10.1109/TIE.2026.3748210](https://ieeexplore.ieee.org/document/11773317) · [Planner code](https://github.com/cheungsiupaang/ManiPlanner) · [Flight controller](https://github.com/cheungsiupaang/PX4-Autopilot/)
 
 </section>
