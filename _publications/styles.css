@@ -1,6 +1,5 @@
 /* === Reset === */
-body, html {
-  width: 100%;
+body, html, .paper-container {
   box-sizing: border-box;
 }
 
@@ -21,6 +20,20 @@ body, html {
 
 .paper-container:hover {
   transform: translateY(-2px);
+}
+
+.paper-container--maniplanning {
+  --paper-accent: #096c5d;
+  background-color: #e9f7f2;
+  outline: 1px solid #b9e2d6;
+  outline-offset: -1px;
+}
+
+.paper-container--onlineplanning {
+  --paper-accent: #315da5;
+  background-color: #edf3ff;
+  outline: 1px solid #c7d9f7;
+  outline-offset: -1px;
 }
 
 /* === Media (GIF / PNG) === */

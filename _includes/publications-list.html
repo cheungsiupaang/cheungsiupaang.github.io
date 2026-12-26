@@ -7,19 +7,19 @@
   <style>
     a {
       text-decoration: none; /* Removes underline */
-      color: #449DBC; /* Makes the link blue */
+      color: var(--paper-accent, #449dbc);
     }
     a:hover {
       text-decoration: none; /* Optional: adds underline on hover */
     }
     span a {
-      border: 2px solid #449DBC;
+      border: 2px solid var(--paper-accent, #449dbc);
       padding: 1px 6px;
       border-radius: 3px;
       text-decoration: none !important;
     }
     span a:hover {
-      background-color:#449DBC;
+      background-color: var(--paper-accent, #449dbc);
       color: white;
       transition: all 0.3s ease;
       text-decoration: none !important;
@@ -33,7 +33,7 @@
 You can also find my articles on <a href="{{site.author.googlescholar}}">Google Scholar</a>.
 
 <!-- TIE2026-ManiPlanning -->
-<div class="paper-container">
+<div class="paper-container paper-container--maniplanning">
   <div class="media-container">
     <a href="/maniplanning/">
       <img src="{{ '/files/maniplanning/preview.gif' | relative_url }}" alt="Whole-body aerial manipulation in constrained environments" class="paper-image" width="320" height="180">
@@ -54,7 +54,7 @@ You can also find my articles on <a href="{{site.author.googlescholar}}">Google 
 </div>
 
 <!-- RA-L 2026 -->
-<div class="paper-container">
+<div class="paper-container paper-container--onlineplanning">
   <div class="media-container">
     <a href="/onlineplanning/">
       <img src="{{ '/files/onlineplanning/preview.gif' | relative_url }}" alt="Real-time whole-body motion planning for an aerial manipulator" class="paper-image" width="320" height="180">
