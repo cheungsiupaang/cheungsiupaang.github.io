@@ -1,0 +1,4 @@
+<div class="task-times" style="--time-ratio: calc(100% * {{ include.planned }} / {{ include.baseline }})">
+  <span>{{ include.baseline_label | escape }} <strong>{{ include.baseline }} {{ include.unit | default: "s" }}</strong></span>
+  <span>{{ include.planned_label | escape }} <strong>{{ include.planned }} {{ include.unit | default: "s" }}</strong></span>
+</div>

@@ -1,0 +1,5 @@
+{% assign clip = page.project_media | append: '/videos/' | append: include.file | relative_url %}
+<video controls muted playsinline loop preload="metadata" width="1920" height="1080" poster="{{ clip }}.jpg" aria-label="{{ include.label | escape }}">
+  <source src="{{ clip }}.mp4" type="video/mp4">
+  <a href="{{ clip }}.mp4">{{ include.label | escape }} (MP4)</a>
+</video>

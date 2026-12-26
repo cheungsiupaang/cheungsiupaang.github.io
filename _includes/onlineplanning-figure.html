@@ -1,7 +1,0 @@
-{% assign figure_url = '/assets/images/projects/onlineplanning/figures/' | append: include.file | relative_url %}
-<figure class="paper-figure">
-  <a href="{{ figure_url }}.pdf" aria-label="Open Figure {{ include.number }} as PDF: {{ include.alt | escape }}">
-    <img src="{{ figure_url }}.png" width="{{ include.width }}" height="{{ include.height }}" loading="lazy" alt="{{ include.alt | escape }}">
-  </a>
-  <figcaption><a href="{{ figure_url }}.pdf">Fig. {{ include.number }} ↗</a> {{ include.caption | escape }}</figcaption>
-</figure>
